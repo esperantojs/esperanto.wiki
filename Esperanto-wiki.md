@@ -15,8 +15,8 @@ var esperanto = require( 'esperanto' );
 fs.readFile( 'path/to/es6/modules/foo.js', function ( err, result ) {
   if ( err ) throw err;
 
-  fs.writeFile( 'path/to/amd/output/foo.js', esperanto.toAmd( result.toString() ) );
-  fs.writeFile( 'path/to/cjs/output/foo.js', esperanto.toCjs( result.toString() ) );
+  fs.writeFile( 'amd/foo.js', esperanto.toAmd( result.toString() ) );
+  fs.writeFile( 'cjs/foo.js', esperanto.toCjs( result.toString() ) );
 });
 ```
 
