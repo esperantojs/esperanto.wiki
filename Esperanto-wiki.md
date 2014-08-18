@@ -58,3 +58,13 @@ module.exports = function foo () { alert( 'foo!' ); };
 ```
 
 In this case, the `addUseStrict` and `indent` options don't apply. The `defaultOnly` property is the same as with `esperanto.toAmd()`.
+
+
+## Using esperanto on the command line
+
+[Coming soon!](https://github.com/Rich-Harris/esperanto/issues/1)
+
+
+## defaultOnly mode
+
+See [this page](default only mode) for an explanation of `defaultOnly`.
