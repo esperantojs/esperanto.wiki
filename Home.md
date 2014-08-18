@@ -42,7 +42,7 @@ define(function () {
 
 The second argument, if used, has three optional properties:
 
-* `defaultOnly` (boolean) - whether to run esperanto in [[default only mode]]. Defaults to `false`
+* `defaultOnly` (boolean) - whether to run esperanto in [default only mode](defaultOnly). Defaults to `false`
 * `addUseStrict` (boolean) - whether to add a 'use strict' pragma. Defaults to `true`
 * `indent` (string) - the string to insert before each line of the code inside the `define()` block. If omitted, this will be guessed from the input code; if the result is ambiguous, esperanto will default to tabs.
 
@@ -69,4 +69,4 @@ In this case, the `addUseStrict` and `indent` options don't apply. The `defaultO
 
 ## defaultOnly mode
 
-See [this page](default only mode) for an explanation of `defaultOnly`.
+See [this page](defaultOnly) for an explanation of `defaultOnly`.
