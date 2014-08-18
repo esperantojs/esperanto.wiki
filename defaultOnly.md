@@ -1,3 +1,5 @@
+# What is defaultOnly, and when should I use it?
+
 ES6 modules support both *default* and *named* imports and exports:
 
 ```js
