@@ -28,14 +28,14 @@ This method returns an AMD module:
 
 ```js
 // input
-esperanto.toAmd( 'export default function foo () { alert( 'foo!' ); }' )
+esperanto.toAmd( 'export default function foo () { alert( "foo!" ); }' )
 
 // output
 define(function () {
 
   'use strict';
 	
-  return function foo () { alert( 'foo!' ); };
+  return function foo () { alert( "foo!" ); };
 
 });
 ```
@@ -53,10 +53,10 @@ As above, except it generates a CommonJS (a.k.a. node) module:
 
 ```js
 // input
-esperanto.toAmd( 'export default function foo () { alert( 'foo!' ); }' )
+esperanto.toCjs( 'export default function foo () { alert( "foo!" ); }' )
 
 // output
-module.exports = function foo () { alert( 'foo!' ); };
+module.exports = function foo () { alert( "foo!" ); };
 ```
 
 In this case, the `addUseStrict` and `indent` options don't apply. The `defaultOnly` property is the same as with `esperanto.toAmd()`.
