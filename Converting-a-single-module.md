@@ -8,9 +8,9 @@ export default bar;
 
 You can convert it to one of three formats:
 
-* AMD (asynchronous module definition) - works with module loaders like [RequireJS](http://requirejs.org/)
-* CommonJS - works in node.js or with [Browserify](http://browserify.org/)
-* UMD (universal module definition) - works as an AMD module, a CommonJS module, or as a browser global
+* **AMD** (asynchronous module definition) - works with module loaders like [RequireJS](http://requirejs.org/)
+* **CommonJS** - works in node.js or with [Browserify](http://browserify.org/)
+* **UMD** (universal module definition) - works as an AMD module, a CommonJS module, or as a browser global
 
 For the rest of this page, `source` refers to the contents of the module above. [You can try converting modules in your browser here](http://www.rich-harris.co.uk/esperanto/).
 
