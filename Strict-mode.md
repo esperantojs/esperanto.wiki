@@ -1,5 +1,7 @@
 # What is strict mode, and when should I use it?
 
+### Interoperability with AMD and CommonJS is hard
+
 ES6 modules support both *default* and *named* imports and exports:
 
 ```js
