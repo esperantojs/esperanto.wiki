@@ -30,3 +30,7 @@ import createObject from './createObject';
 
 var contrivedExample = createObject( 42 );
 ```
+
+Try doing that with AMD. Go on, I'll wait.
+
+Esperanto will [bundle](Bundling multiple ES6 modules) those three modules (`app.js`, `createObject.js` and `createChildren.js`) into a single AMD/CommonJS/UMD file with no problem at all. You can also [convert them to individual modules](Converting a single module) in [[strict mode]].
