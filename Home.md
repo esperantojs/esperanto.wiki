@@ -20,7 +20,7 @@ npm install esperanto
 You can use Esperanto in one of two modes:
 
 * [[Converting a single module]]
-* [[Bundling several modules]]
+* [[Bundling multiple ES6 modules]]
 
 
 ## Using esperanto on the command line
