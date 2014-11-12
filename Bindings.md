@@ -38,3 +38,5 @@ console.log( count ); // 0
 increment();
 console.log( count ); // 1
 ```
+
+Esperanto faithfully translates this behaviour to AMD/CommonJS modules by rewriting your code to keep the bindings up-to-date. (If you're doing [one-to-one transformations](Converting a single module), as opposed to [bundling multiple files](Bundling multiple ES6 modules), you'll need to use [[strict mode]].)
