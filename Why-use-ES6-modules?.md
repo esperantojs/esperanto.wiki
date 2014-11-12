@@ -25,3 +25,12 @@ Even if that wasn't the case, there's lots to like about ES6 modules. For a comp
 * Modules export [[bindings]] rather than values
 
 
+## Why use Esperanto?
+
+You want to write ES6 modules, but you also want...
+
+* ...to run the code that you write!
+* ...to use external libraries that aren't written in ES6
+* ...to allow other developers to use your code
+
+To do any of those things, you need to convert your ES6 modules to AMD, CommonJS or UMD. That's where Esperanto comes in. See [[Comparisons with other tools]] to learn why Esperanto is the best tool for the job.
