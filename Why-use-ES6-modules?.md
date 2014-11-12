@@ -2,10 +2,10 @@
 
 The benefits of module systems are many:
 
-* Code organisation: modules allow (or, perhaps, force) you to split your code up into logical chunks, rather than dumping everything in a single mammoth script file
-* Dependency resolution: no more manual ordering of `<script>` tags! You don't need to tell the browser that it needs to load Underscore before it can load Backbone - the module loader already knows
-* Collaboration: ever worked on a codebase with other people? Ever edited the same file as someone else, then spent longer resolving merge conflicts than you did writing the code in the first place? Modules largely solve this problem
-* Optimisation: a module system can intelligently bundle your code up into a single file for deployment
+* **Code organisation:** modules allow (or, perhaps, force) you to split your code up into logical chunks, rather than dumping everything in a single mammoth script file
+* **Dependency resolution:** no more manual ordering of `<script>` tags! You don't need to tell the browser that it needs to load Underscore before it can load Backbone - the module loader already knows
+* **Collaboration:** ever worked on a codebase with other people? Ever edited the same file as someone else, then spent longer resolving merge conflicts than you did writing the code in the first place? Modules largely solve this problem
+* **Optimisation:** a module system can intelligently bundle your code up into a single file for deployment
 
 I could go on, but the fact that you're here suggests you probably already know about modules. Just to recap, there are two main flavours of module in JavaScript-land:
 
