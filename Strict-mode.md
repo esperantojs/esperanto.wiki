@@ -52,19 +52,76 @@ We can now publish this ES6-authored module, and it will work seamlessly with ex
 
 ### But I want to use named imports and exports!
 
-You can! Within a bundle, there are no restrictions:
+You can! Within a bundle, there are no restrictions. Let's say we're building a library that calculates the mean value of an array of numbers:
 
 ```js
-// exporter.js
-export var count = 0;
-export function increment () {
-  count += 1;
+// math-utils.js
+import assert from 'assert'; // node's builtin assert module
+
+export function total ( arr ) {
+  return arr.reduce( function ( total, num ) {
+    assert.equal( typeof num, 'number' ); // error otherwise
+    return total + num;
+  }, 0 );
 }
 
-// importer.js
-import { count, incr } from './exporter';
+// mean.js
+import { total } from './math-utils';
 
-console.log( count ); // logs 0
-incr();
-console.log( count ); // logs 1
+export default function ( arr ) {
+  if ( !arr.length ) return 0;
+  return total( arr ) / arr.length;
+}
 ```
+
+Here, the `math-utils` module has a named export, `total`, which the main module, `mean`, imports. We can bundle this up into a single file, using the node API:
+
+```js
+esperanto.bundle({ entry: 'mean.js' }).then( function ( bundle ) {
+  var transpiled = bundle.toCjs();
+  fs.writeFile( 'built/mean.js', transpiled );
+});
+```
+
+Because the bundler couldn't find a file called `assert.js`, it keeps it as an external reference. So the end result looks something like this:
+
+```js
+var assert = require( 'assert' );
+
+function total ( arr ) {
+  return arr.reduce( function ( total, num ) {
+    assert.equal( typeof num, 'number' ); // error otherwise
+    return total + num;
+  }, 0 );
+}
+
+module.exports = function ( arr ) {
+  if ( !arr.length ) return 0;
+  return total( arr ) / arr.length;
+};
+```
+
+So you can happily use everything good about ES6 modules *inside* your code - the restriction only comes into play at the *boundaries* of your code.
+
+### So... what about strict mode?
+
+Strict mode is for when you don't want even that minimal restriction, and don't particularly care about interoperability. With strict mode enabled, you can use named imports and exports everywhere - but consumers of your code must remember to do...
+
+```js
+var mean = require( 'mean' ).default;
+```
+
+...rather than
+
+```js
+var mean = require( 'mean' );
+```
+
+Note that default imports from other CommonJS/AMD modules will still generally work - there's a runtime check that goes something like this:
+
+```js
+var assert = require( 'assert' );
+var assert__default = ('default' in assert ? assert.default : assert);
+```
+
+Any references to `assert` in your code would be replaced with `assert__default`.
