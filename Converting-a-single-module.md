@@ -8,7 +8,7 @@ export default bar;
 
 You can convert it to one of three formats:
 
-* **AMD** (asynchronous module definition) - works with module loaders like [RequireJS](http://requirejs.org/)
+* **AMD** (asynchronous module definition) - works with e.g. [RequireJS](http://requirejs.org/)
 * **CommonJS** - works in node.js or with [Browserify](http://browserify.org/)
 * **UMD** (universal module definition) - works as an AMD module, a CommonJS module, or as a browser global
 
