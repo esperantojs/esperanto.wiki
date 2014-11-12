@@ -10,7 +10,7 @@ export default bar;
 
 // named
 import { foo, bar } from 'baz';
-var bar = foo.toUpperCase();
+var qux = ( foo + bar ).toUpperCase();
 export { qux };
 ```
 
