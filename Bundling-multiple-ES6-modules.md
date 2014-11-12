@@ -99,6 +99,6 @@ var cjs = bundle.toCjs({ strict: true });
 ...but read the page on [[strict mode]] first!
 
 
-## Other formats
+## Other formats and options
 
-As well as `bundle.toCjs()`, you can use `bundle.toAmd()` or `bundle.toUmd()`, just as with [one-to-one transformations](Converting-a-single-module).
+As well as `bundle.toCjs()`, you can use `bundle.toAmd()` or `bundle.toUmd()`, just as with [one-to-one transformations](Converting-a-single-module). In the UMD case, you must supply a `name` option.
