@@ -152,7 +152,3 @@ esperanto.toUmd( source, { name: 'myModule', strict: true });
 
 }));
 ```
-
-## Additional options
-
-TODO
