@@ -96,4 +96,9 @@ Note that the `default` export of `mean.js` becomes `module.exports` - if you wa
 var cjs = bundle.toCjs({ strict: true });
 ```
 
-...but read the page on [[strict mode]] first.
+...but read the page on [[strict mode]] first!
+
+
+## Other formats
+
+As well as `bundle.toCjs()`, you can use `bundle.toAmd()` or `bundle.toUmd()`, just as with [one-to-one transformations](Converting-a-single-module).
