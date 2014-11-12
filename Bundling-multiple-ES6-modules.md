@@ -8,6 +8,92 @@ Esperanto lets you bundle your ES6 modules into a single file in one of three fo
 * **CommonJS** - works in node.js or with [Browserify](http://browserify.org/)
 * **UMD** (universal module definition) - works as an AMD module, a CommonJS module, or as a browser global
 
-It's a bit like Browserify or RequireJS, except that the end result is more compact, and you can use ES6 module features like [[cycles]] and [[bindings]]. Unlike certain other ES6 module bundlers, Esperanto has no problem with external dependencies, or with exporting functions and values from your bundle.
+It's a bit like Browserify or the RequireJS optimizer, except that the end result is more compact, and you can use ES6 module features like [[cycles]] and [[bindings]]. Unlike certain other ES6 module bundlers, Esperanto has no problem with external dependencies, or with exporting functions and values from your bundle.
 
-TODO...
+## Example scenario
+
+Suppose you're creating a library, `mean.js`, that calculates the mean value of an array of numbers:
+
+```
+mean
+|- dist
+|- src
+   |- math-utils.js
+   |- mean.js
+|- package.json
+|- README.md
+```
+
+The `src` files look like this:
+
+**mean.js**
+```js
+import { total } from './math-utils';
+
+export default function ( arr ) {
+  if ( !arr.length ) return 0;
+  return total( arr ) / arr.length;
+}
+```
+
+**math-utils.js**
+```js
+import assert from 'assert'; // node's builtin assert module
+
+export function total ( arr ) {
+  return arr.reduce( function ( total, num ) {
+    assert.equal( typeof num, 'number' ); // error otherwise
+    return total + num;
+  }, 0 );
+}
+```
+
+We want to bundle both files into a single CommonJS module:
+
+```js
+var fs = require( 'fs' );
+var esperanto = require( 'esperanto' );
+
+esperanto.bundle({
+  base: 'src', // optional, defaults to current dir
+  entry: 'mean.js' // the '.js' is optional
+}).then( function ( bundle ) {
+  fs.writeFile( 'dist/mean.js', bundle.toCjs() );
+});
+```
+
+Esperanto will start at the entry module (`mean.js`), and trace all the dependencies until there are no more (rather easy in this case):
+
+* Relative paths (e.g. `'./math-utils'`) are relative to the importer, otherwise modules are resolved against the `base` directory. 
+* `foo/index.js` is equivalent to `foo.js`
+* Any modules that can't be resolved are kept as external dependencies
+
+The end result is a CommonJS module like this:
+
+```js
+(function () {
+  'use strict';
+
+  var assert = require( 'assert' );
+
+  function total ( arr ) {
+    return arr.reduce( function ( total, num ) {
+      assert.equal( typeof num, 'number' ); // error otherwise
+      return total + num;
+    }, 0 );
+  }
+
+  module.exports = function ( arr ) {
+    if ( !arr.length ) return 0;
+    return total( arr ) / arr.length;
+  };
+}).call(global);
+```
+
+Note that the `default` export of `mean.js` becomes `module.exports` - if you want to futz around with named exports from your entry module, use `strict: true`...
+
+```js
+var cjs = bundle.toCjs({ strict: true });
+```
+
+...but read the page on [[strict mode]] first.
