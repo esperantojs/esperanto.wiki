@@ -18,7 +18,7 @@ There's also **UMD** (universal module definition), which works as an AMD module
 
 For one thing, it's the first time we've had modules that are actually part of the language. Now that the standard has been formalised, we can look forward to a future in which browsers (and node.js, eventually) natively support ES6 modules. So code written in ES6 modules is future-proof.
 
-Even if that wasn't the case, there's lots to like about ES6 modules. For a comprehensive overview, I'll defer to [Axel Rauschmayer](http://rauschma.de/): [ECMAScript 6 modules: the final syntax](http://www.2ality.com/2014/09/es6-modules-final.html). Some of the features I like:
+Even if that wasn't the case, there's lots to like about ES6 modules. For a comprehensive overview, I'll defer to [Axel Rauschmayer](http://rauschma.de/): [ECMAScript 6 modules: the final syntax](http://www.2ality.com/2014/09/es6-modules-final.html). Some of the features I particularly like:
 
 * The syntax is arguably nicer - certainly nicer than AMD, which frankly looks a bit weird (I say that as a long time RequireJS advocate). You don't have to indent your code!
 * [Cyclic dependencies](Cycles) are supported - no more futzing around with secondary `require()` statements inside your AMD module, or choosing between single function exports and putting everything on the `exports` object in CommonJS
