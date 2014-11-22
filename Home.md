@@ -12,6 +12,10 @@ Esperanto is a tool for converting ES6 modules to AMD, CommonJS or UMD. It's bui
 Install esperanto from npm:
 
 ```bash
+# install globally to use as command line tool
+npm install -g esperanto
+
+# install locally to use as a module
 npm install esperanto
 ```
 
@@ -21,11 +25,6 @@ You can use Esperanto in one of two modes:
 
 * [[Converting a single module]]
 * [[Bundling multiple ES6 modules]]
-
-
-## Using esperanto on the command line
-
-[Coming soon!](https://github.com/Rich-Harris/esperanto/issues/1)
 
 
 ## Strict mode
