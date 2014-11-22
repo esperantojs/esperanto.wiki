@@ -10,7 +10,7 @@ For help, run `esperanto -h` or `esperanto --help`.
 
 ## Basic options
 
-```bash
+```
 -v, --version            Show version number
 -h, --help               Show help message
 -i, --input              Input file (if absent, reads from stdin)
@@ -24,7 +24,7 @@ For help, run `esperanto -h` or `esperanto --help`.
 
 ## Additional options when bundling
 
-```bash
+```
 -d, --basedir=<basedir>  Base directory for module resolution
 -k, --skip=<files...>    Comma-separated list of files to skip (relative to basedir)
 ```
