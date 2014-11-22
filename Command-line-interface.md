@@ -42,7 +42,6 @@ esperanto -i src/input.js > output.js
 ```bash
 esperanto -i src/input.js -t cjs > output.js
 ```
-```
 
 ### Transpiling a single module to UMD
 
