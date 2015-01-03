@@ -152,3 +152,12 @@ esperanto.toUmd( source, { name: 'myModule', strict: true });
 
 }));
 ```
+
+## Options
+
+The second argument, if supplied, is an `options` object:
+
+* `strict` - `true` if you want to use [[strict mode]]
+* `name` - what name to use for the global export if you're using `.toUmd()`
+* `banner` - a string to prepend to the output
+* `footer` - a string to append to the output
