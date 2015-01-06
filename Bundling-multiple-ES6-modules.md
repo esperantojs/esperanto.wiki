@@ -102,3 +102,17 @@ var cjs = bundle.toCjs({ strict: true });
 ## Other formats and options
 
 As well as `bundle.toCjs()`, you can use `bundle.toAmd()` or `bundle.toUmd()`, just as with [one-to-one transformations](Converting-a-single-module). In the UMD case, you must supply a `name` option.
+
+You can pass a `transform` option to `esperanto.bundle()`, and your modules will be transformed prior to bundling:
+
+```js
+esperanto.bundle({
+  base: 'src',
+  entry: 'main',
+  transform: function ( source ) {
+    // we can return a string, or a Promise
+    // that resolves to a string
+    return removeTypeAnnotations ( source ); // for example...
+  }
+}).then(...);
+```
