@@ -118,3 +118,16 @@ esperanto.bundle({
   }
 }).then(...);
 ```
+
+## Self-executing bundles
+
+If you're using ES6 modules to organise your code, but don't have any external dependencies and don't need to make the bundle module-loader-friendly (i.e. you're writing an app, rather than a library, for example), you can create a self-executing bundle with `bundle.concat()`:
+
+```js
+esperanto.bundle( options ).then( function ( bundle ) {
+  var selfExecuting = bundle.concat();
+  fs.writeFileSync( 'app.js', selfExecuting.code );
+});
+```
+
+Any libraries that your bundle depends on must exist in the global namespace (i.e. be on the page as a `<script>` tag) before the bundle executes.
