@@ -8,7 +8,9 @@ Esperanto lets you bundle your ES6 modules into a single file in one of three fo
 * **CommonJS** - works in node.js or with [Browserify](http://browserify.org/)
 * **UMD** (universal module definition) - works as an AMD module, a CommonJS module, or as a browser global
 
-It's a bit like Browserify or the RequireJS optimizer, except that the end result is more compact, and you can use ES6 module features like [[cycles]] and [[bindings]]. Unlike certain other ES6 module bundlers, Esperanto has no problem with external dependencies, or with exporting functions and values from your bundle.
+It's a bit like Browserify or the RequireJS optimizer, except that the end result is more compact, and you can use ES6 module features like [[cycles]] and [[bindings]]. You can import external dependencies, and export functions and values from your bundle.
+
+If you *don't* have any external dependencies, you can create a **self-executing bundle** with `bundle.concat()` (see below).
 
 ## Example scenario
 
