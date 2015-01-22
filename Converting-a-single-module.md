@@ -60,15 +60,11 @@ To create a CommonJS module:
 var cjs = esperanto.toCjs( source );
 
 // cjs.code
-(function () {
-
-  'use strict';
+'use strict';
 	
-  var foo = require('foo');
-  var bar = foo.toUpperCase();
-  module.exports = bar;
-
-}).call(global);
+var foo = require('foo');
+var bar = foo.toUpperCase();
+module.exports = bar;
 ```
 
 With [[strict mode]]:
@@ -77,15 +73,11 @@ With [[strict mode]]:
 var cjs = esperanto.toCjs( source, { strict: true });
 
 // cjs.code
-(function () {
+'use strict';
 
-  'use strict';
-
-  var foo = require('foo');
-  var bar = foo.default.toUpperCase();
-  exports.default = bar;
-
-}).call(global);
+var foo = require('foo');
+var bar = foo.default.toUpperCase();
+exports.default = bar;
 ```
 
 ## UMD
@@ -97,24 +89,11 @@ var umd = esperanto.toUmd( source, { name: 'myModule' });
 
 // umd.code
 (function (global, factory) {
+  typeof exports === 'object' && typeof module !== 'undefined' ? factory(require('foo')) :
+  typeof define === 'function' && define.amd ? define(['foo'], factory) :
+  factory(global.foo)
+}(this, function (foo) { 'use strict';
 
-  'use strict';
-
-  if (typeof define === 'function' && define.amd) {
-    // export as AMD
-    define(['foo'], factory);
-  } else if (typeof module !== 'undefined' && module.exports && typeof require === 'function') {
-    // node/browserify
-    module.exports = factory(require('foo'));
-  } else {
-    // browser global
-    global.myModule = factory(global.foo);
-  }
-
-}(typeof window !== 'undefined' ? window : this, function (foo) {
-
-  'use strict';
-	
   var bar = foo.toUpperCase();
   return bar;
 
@@ -128,26 +107,12 @@ var umd = esperanto.toUmd( source, { name: 'myModule', strict: true });
 
 // umd.code
 (function (global, factory) {
+  typeof exports === 'object' && typeof module !== 'undefined' ? factory(require('foo')) :
+  typeof define === 'function' && define.amd ? define(['foo'], factory) :
+  factory(global.foo)
+}(this, function (foo) { 'use strict';
 
-  'use strict';
-
-  if (typeof define === 'function' && define.amd) {
-    // export as AMD
-    define(['exports', 'foo'], factory);
-  } else if (typeof module !== 'undefined' && module.exports && typeof require === 'function') {
-    // node/browserify
-    factory(exports, require('foo'));
-  } else {
-    // browser global
-    global.myModule = {};
-    factory(global.myModule, global.foo);
-  }
-
-}(typeof window !== 'undefined' ? window : this, function (exports, foo) {
-
-  'use strict';
-
-  var bar = foo.default.toUpperCase();
+  var bar = foo['default'].toUpperCase();
   exports.default = bar;
 
 }));
