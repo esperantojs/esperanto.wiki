@@ -62,9 +62,6 @@ esperanto.bundle({
 }).then( function ( bundle ) {
   var cjs = bundle.toCjs();
   fs.writeFile( 'dist/mean.js', cjs.code );
-
-  // optionally, save a sourcemap
-  fs.writeFile( 'dist/mean.js.map', cjs.map );
 });
 ```
 
