@@ -60,7 +60,11 @@ esperanto.bundle({
   base: 'src', // optional, defaults to current dir
   entry: 'mean.js' // the '.js' is optional
 }).then( function ( bundle ) {
-  fs.writeFile( 'dist/mean.js', bundle.toCjs() );
+  var cjs = bundle.toCjs();
+  fs.writeFile( 'dist/mean.js', cjs.code );
+
+  // optionally, save a sourcemap
+  fs.writeFile( 'dist/mean.js.map', cjs.map );
 });
 ```
 
