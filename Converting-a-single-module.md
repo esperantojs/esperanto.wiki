@@ -123,6 +123,8 @@ var umd = esperanto.toUmd( source, { name: 'myModule', strict: true });
 The second argument, if supplied, is an `options` object:
 
 * `strict` - `true` if you want to use [[strict mode]]
+* `amdName` - allows you to specify a name for your AMD module
 * `name` - what name to use for the global export if you're using `.toUmd()`
 * `banner` - a string to prepend to the output
 * `footer` - a string to append to the output
+* `sourceMap`, `sourceMapFile` and `sourceMapSource` - see [[sourcemaps]] for info
