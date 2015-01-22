@@ -106,6 +106,8 @@ var cjs = bundle.toCjs({ strict: true });
 
 As well as `bundle.toCjs()`, you can use `bundle.toAmd()` or `bundle.toUmd()`, just as with [one-to-one transformations](Converting-a-single-module). In the UMD case, you must supply a `name` option.
 
+### transform
+
 You can pass a `transform` option to `esperanto.bundle()`, and your modules will be transformed prior to bundling:
 
 ```js
@@ -117,6 +119,18 @@ esperanto.bundle({
     // that resolves to a string
     return removeTypeAnnotations ( source ); // for example...
   }
+}).then(...);
+```
+
+### skip
+
+You can prevent modules (and their dependencies, if they're not used elsewhere in your bundle) from being included by using the `skip` option. For example, you might have a version of your library that doesn't need to support IE8, so you can skip the polyfills:
+
+```js
+esperanto.bundle({
+  base: 'src',
+  entry: 'main',
+  skip: [ 'polyfills' ]
 }).then(...);
 ```
 
