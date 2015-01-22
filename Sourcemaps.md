@@ -35,7 +35,7 @@ var cjs = esperanto.toCjs( source, {
 fs.writeFileSync( 'dest.js', cjs.code );
 ```
 
-### To create a bundle with a sourcemap
+### To create a bundle with a separate .map file
 
 ```js
 esperanto.bundle({
@@ -50,5 +50,21 @@ esperanto.bundle({
 
   fs.writeFileSync( 'bundle.js', cjs.code );
   fs.writeFileSync( 'bundle.js.map', cjs.map.toString() );
+});
+```
+
+### To create a bundle with an inline sourcemap
+
+```js
+esperanto.bundle({
+  base: 'src',
+  entry: 'main.js'
+}).then( function ( bundle ) {
+  var cjs = bundle.toCjs({
+    sourceMap:'inline',
+    sourceMapFile: 'bundle.js.map'
+  });
+
+  fs.writeFileSync( 'bundle.js', cjs.code );
 });
 ```
