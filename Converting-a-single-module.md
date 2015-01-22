@@ -23,9 +23,9 @@ Read the page on [[strict mode]] to understand the nuances around named versus d
 To create an AMD module:
 
 ```js
-esperanto.toAmd( source );
+var amd = esperanto.toAmd( source );
 
-// results in this
+// amd.code
 define(['foo'], function (foo) {
 
   'use strict';
@@ -39,9 +39,9 @@ define(['foo'], function (foo) {
 With [[strict mode]]:
 
 ```js
-esperanto.toAmd( source, { strict: true });
+var amd = esperanto.toAmd( source, { strict: true });
 
-// results in this
+// amd.code
 define(['exports', 'foo'], function (exports, foo) {
 
   'use strict';
@@ -57,9 +57,9 @@ define(['exports', 'foo'], function (exports, foo) {
 To create a CommonJS module:
 
 ```js
-esperanto.toCjs( source );
+var cjs = esperanto.toCjs( source );
 
-// results in this
+// cjs.code
 (function () {
 
   'use strict';
@@ -74,9 +74,9 @@ esperanto.toCjs( source );
 With [[strict mode]]:
 
 ```js
-esperanto.toCjs( source, { strict: true });
+var cjs = esperanto.toCjs( source, { strict: true });
 
-// results in this
+// cjs.code
 (function () {
 
   'use strict';
@@ -93,9 +93,9 @@ esperanto.toCjs( source, { strict: true });
 To create a UMD module (note that you must supply a name for the export):
 
 ```js
-esperanto.toUmd( source, { name: 'myModule' });
+var umd = esperanto.toUmd( source, { name: 'myModule' });
 
-// results in this
+// umd.code
 (function (global, factory) {
 
   'use strict';
@@ -124,9 +124,9 @@ esperanto.toUmd( source, { name: 'myModule' });
 With [[strict mode]]:
 
 ```js
-esperanto.toUmd( source, { name: 'myModule', strict: true });
+var umd = esperanto.toUmd( source, { name: 'myModule', strict: true });
 
-// results in this
+// umd.code
 (function (global, factory) {
 
   'use strict';
