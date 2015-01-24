@@ -146,3 +146,39 @@ esperanto.bundle( options ).then( function ( bundle ) {
 ```
 
 Any libraries that your bundle depends on must exist in the global namespace (i.e. be on the page as a `<script>` tag) before the bundle executes.
+
+
+## Getting information about the bundle
+
+### Imports and exports
+
+As well as `bundle.toAmd()` and similar methods, the `bundle` object has `imports` and `exports` properties:
+
+```js
+// tick.js
+import _ from 'lodash';
+export default function tick () {
+  console.log( 'the time is %s', _.now() );
+}
+
+// main.js
+import tick from './tick';
+
+var interval;
+
+export function start () {
+  interval = setInterval( tick, 1000 );
+}
+
+export function stop () {
+  clearInterval( interval );
+}
+
+// build script
+esperanto.bundle({
+  main: 'main.js'
+}).then( function ( bundle ) {
+  console.log( bundle.imports ); // [ 'lodash' ]
+  console.log( bundle.exports ); // [ 'start', 'stop' ]
+});
+```
