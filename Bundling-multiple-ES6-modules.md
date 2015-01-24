@@ -152,7 +152,7 @@ Any libraries that your bundle depends on must exist in the global namespace (i.
 
 ### Imports and exports
 
-As well as `bundle.toAmd()` and similar methods, the `bundle` object has `imports` and `exports` properties:
+As well as `bundle.toAmd()` and similar methods, the `bundle` object has `imports` and `exports` properties. `imports` is an array of dependencies external to the bundle, and `exports` is an array of names (which might include `'default'`) exported by the bundle's entry module:
 
 ```js
 // tick.js
