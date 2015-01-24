@@ -124,6 +124,7 @@ The second argument, if supplied, is an `options` object:
 
 * `strict` - `true` if you want to use [[strict mode]]
 * `amdName` - allows you to specify a name for your AMD module
+* `absolutePaths` - if `amdName` is specified, you can set this option to `true`, and relative AMD module paths will be turned to absolute paths. (This is particularly useful if the dependencies themselves use module IDs.) 
 * `name` - what name to use for the global export if you're using `.toUmd()`
 * `banner` - a string to prepend to the output
 * `footer` - a string to append to the output
