@@ -129,3 +129,4 @@ The second argument, if supplied, is an `options` object:
 * `banner` - a string to prepend to the output
 * `footer` - a string to append to the output
 * `sourceMap`, `sourceMapFile` and `sourceMapSource` - see [[sourcemaps]] for info
+* `_evilES3SafeReExports` - will cause re-exported bindings to be done with direct property assignment rather than `Object.defineProperty()`. In most cases, the resulting behaviour will be no different, but it could result in undefined bindings in cases of cyclical dependencies, and values are fixed at the time of re-export rather than live
