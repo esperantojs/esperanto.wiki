@@ -91,7 +91,7 @@ var umd = esperanto.toUmd( source, { name: 'myModule' });
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? factory(require('foo')) :
   typeof define === 'function' && define.amd ? define(['foo'], factory) :
-  factory(global.foo)
+  global.myModule = factory(global.foo)
 }(this, function (foo) { 'use strict';
 
   var bar = foo.toUpperCase();
@@ -109,8 +109,8 @@ var umd = esperanto.toUmd( source, { name: 'myModule', strict: true });
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? factory(require('foo')) :
   typeof define === 'function' && define.amd ? define(['foo'], factory) :
-  factory(global.foo)
-}(this, function (foo) { 'use strict';
+  factory((global.myModule = {}), global.foo)
+}(this, function (exports, foo) { 'use strict';
 
   var bar = foo['default'].toUpperCase();
   exports.default = bar;
