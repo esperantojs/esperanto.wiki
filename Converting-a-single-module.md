@@ -118,6 +118,8 @@ var umd = esperanto.toUmd( source, { name: 'myModule', strict: true });
 }));
 ```
 
+The `name` doesn't have to be a valid identifier, so you can use things like `SomeNamespace.MyPlugin`.
+
 ## Options
 
 The second argument, if supplied, is an `options` object:
