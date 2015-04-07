@@ -113,13 +113,36 @@ You can pass a `transform` option to `esperanto.bundle()`, and your modules will
 ```js
 esperanto.bundle({
   base: 'src',
-  entry: 'main',
+  entry: 'main.js',
   transform: function ( source ) {
     // we can return a string, or a Promise
     // that resolves to a string
     return removeTypeAnnotations ( source ); // for example...
   }
 }).then(...);
+```
+
+### modules
+
+By default, Esperanto will read files from disk. If you would rather supply the source code directly, you can:
+
+```js
+esperanto.bundle({
+  base: 'src',
+  entry: 'main.js',
+  modules: {
+    // keys are filenames, relative to `base` (or
+    // `process.cwd()`, if base is omitted
+    'main.js': 'import foo from "./utils/foo";',
+
+    // advanced: if you already have an ESTree AST,
+    // you can supply that
+    'utils/foo.js': {
+      code: '...',
+      ast: {...}
+    }
+  }
+}).then( ... );
 ```
 
 ### skip
