@@ -130,3 +130,13 @@ The second argument, if supplied, is an `options` object:
 * `footer` - a string to append to the output
 * `sourceMap`, `sourceMapFile` and `sourceMapSource` - see [[sourcemaps]] for info
 * `_evilES3SafeReExports` - will cause re-exported bindings to be done with direct property assignment rather than `Object.defineProperty()`. In most cases, the resulting behaviour will be no different, but it could result in undefined bindings in cases of cyclical dependencies, and values are fixed at the time of re-export rather than live
+* `useStrict` - not to be confused with `strict`. If `false`, a 'use strict' pragma will not be added. Defaults to `true` (since ES6 modules are always in strict mode automatically)
+
+## Bring your own AST (advanced)
+
+If you've already got an AST that adheres to the [ESTree](https://github.com/estree/estree/) spec, you can avoid the work of generating a new one:
+
+```js
+var { code, ast } = someOtherTranspiler( source );
+var amd = esperanto.toAmd({ code, ast });
+```
